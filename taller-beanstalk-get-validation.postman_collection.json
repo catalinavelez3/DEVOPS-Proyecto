@@ -1,0 +1,102 @@
+{
+  "info": {
+    "_postman_id": "9de8c7b0-5b4f-4e2b-8cde-5d17f0aa9a11",
+    "name": "Taller Beanstalk GET Validation",
+    "description": "Coleccion para validar endpoint GET de la app Flask.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET Root",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            ""
+          ]
+        },
+        "description": "Obtiene todos los heroes desde la API."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response is JSON object', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.be.an('object');",
+              "});",
+              "",
+              "pm.test('Response includes hero id 0', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('0');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET Heroe 0",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/{{heroId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "{{heroId}}"
+          ]
+        },
+        "description": "Obtiene un heroe por id desde la API."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response is JSON object', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.be.an('object');",
+              "});",
+              "",
+              "pm.test('Response has expected fields', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('name');",
+              "    pm.expect(jsonData).to.have.property('publisher');",
+              "    pm.expect(jsonData).to.have.property('alignment');",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://entrega-1-env.eba-sdisycy6.us-east-1.elasticbeanstalk.com"
+    },
+    {
+      "key": "heroId",
+      "value": "0"
+    }
+  ]
+}
